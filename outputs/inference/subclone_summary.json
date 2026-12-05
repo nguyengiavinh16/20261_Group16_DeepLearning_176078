@@ -1,0 +1,18 @@
+{
+  "num_predicted_somatic_sites": 39,
+  "total_unique_reads_analyzed": 978,
+  "normal_reads_count": 418,
+  "tumor_reads_count": 560,
+  "detected_tumor_clones": 2,
+  "read_counts_by_group": {
+    "Normal": 418,
+    "Subclone_2": 240,
+    "Clone_1": 320
+  },
+  "estimated_ccf_among_tumor": {
+    "Subclone_2": 0.4286,
+    "Clone_1": 0.5714
+  },
+  "vcf_path": "outputs\\inference\\somatic_calls.vcf",
+  "tsv_path": "outputs\\inference\\read_subclones.tsv"
+}

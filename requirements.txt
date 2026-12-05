@@ -1,0 +1,13 @@
+# Thư viện cốt lõi (Bắt buộc trên mọi hệ điều hành: Windows / Linux / macOS)
+torch>=2.2.0
+numpy>=1.26.0
+scipy>=1.11.0
+pandas>=2.0.0
+matplotlib>=3.8.0
+networkx>=3.2.0
+PyYAML>=6.0
+
+# Thư viện tùy chọn: CHỈ cần khi trích xuất trực tiếp từ file BAM/VCF thật trên Linux hoặc WSL2
+# (Windows native thường không cài được pysam trực tiếp qua pip)
+# pysam>=0.22.0
+# cyvcf2>=0.30.0

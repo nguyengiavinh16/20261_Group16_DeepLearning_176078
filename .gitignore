@@ -1,0 +1,6 @@
+data/
+checkpoints/
+*.pt
+*.h5
+*.zip
+*.tar.gz

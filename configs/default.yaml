@@ -1,0 +1,44 @@
+# Cấu hình chuẩn cho dự án Somatic Variant Calling & Subclonal Deconvolution bằng GNN
+
+seed: 42
+
+data:
+  node_feature_dim: 18
+  edge_feature_dim: 4
+  # Chia tập dữ liệu theo nhiễm sắc thể để tránh rò rỉ dữ liệu (data leakage) giữa các read chồng lấp
+  train_chroms: ["chr1", "chr2", "chr3", "chr4", "chr5", "chr6", "chr7", "chr8", "chr9", "chr10", "chr11", "chr12", "chr13", "chr14", "chr15", "chr16", "chr17", "chr18"]
+  val_chroms: ["chr19", "chr20", "chr21", "chr22"]
+  # Ngưỡng lọc điểm ứng viên sơ bộ từ file BAM
+  min_tumor_alt_reads: 3
+  max_normal_alt_vaf: 0.05
+  min_base_quality: 15
+  min_mapq: 10
+  # Tỷ lệ gộp độ dài khi tạo cạnh Overlap
+  min_overlap_ratio: 0.5
+  # Giảm mẫu lớp âm tính CHỈ trên tập Train (1 Positive : 5 Negative)
+  train_neg_pos_ratio: 5.0
+  hard_negative_fraction: 0.5
+
+model:
+  conv_type: "gatv2"       # Lựa chọn: "gatv2" hoặc "gine"
+  hidden_dim: 64
+  num_layers: 3
+  num_heads: 4
+  dropout: 0.2
+  use_edges: true          # Đặt false để biến mô hình thành DeepSets (bài test Ablation)
+
+training:
+  epochs: 15
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  focal_alpha: 0.75
+  focal_gamma: 2.0
+  node_loss_weight: 0.25   # Trọng số lambda cho nhánh phụ trợ node-level
+
+subclone:
+  site_prob_threshold: 0.55
+  read_tumor_threshold: 0.50
+  max_subclones: 4
+  min_reads_for_clustering: 12
